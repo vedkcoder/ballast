@@ -6,6 +6,8 @@ Small models fail in predictable ways: malformed tool calls, repeated failing ac
 
 > **Status: early development.** The architecture is planned and the engineering foundation (tests, linting, type checking, CI) is in place, but most modules are scaffolding that raises `NotImplementedError`. `python main.py "task"` does not run an agent yet. Everything under [Planned features](#planned-features) is the roadmap, not current behaviour. Progress is tracked task by task in [reference_docs/task-breakdown.md](reference_docs/task-breakdown.md).
 
+The earlier LangGraph flow is **superseded** by a custom loop; see the [package layout note](reference_docs/architecture.md) for which existing code is legacy.
+
 ---
 
 ## Design principles
@@ -60,7 +62,7 @@ Lifecycle hooks: `on_session_start`, `before_model_call`, `before_tool_exec`, `a
 
 | Phase | What it delivers | Status |
 |---|---|---|
-| 0. Hygiene | Tests, ruff, mypy, pre-commit, CI, project rules | In progress |
+| 0. Hygiene | Tests, ruff, mypy, pre-commit, CI, project rules | Done |
 | 1. Core loop and safe primitives | State machine, budgets, schema-validated dispatch, workspace-confined file tools, argv-based `run_command` with streaming bounded capture | Planned |
 | 2. Profiles and tool-call reliability | Model profiles, OpenAI-compatible and Anthropic adapters, tool-call extraction and repair, constrained decoding, loop guard, post-edit verification, pre-assembled context | Planned |
 | 3. Eval harness | Task suite and fixtures, runner, per-profile reports, baselines for one small and one SOTA model | Planned |
@@ -155,7 +157,7 @@ coding-harness/
 │   ├── codegraph/ docs/      # Code index, document ingestion (stubs)
 │   ├── modes/ prompts/       # Agent modes, prompt library (stubs)
 │   └── runtime.py            # Entry point for a run (not implemented)
-├── reference_docs/           # The plan: SRS, implementation order, task breakdown, codegraph design
+├── reference_docs/           # The plan: SRS, implementation order, task breakdown, codegraph design, package layout
 ├── tests/                    # unit/ integration/ regression/ smoke/
 ├── settings.json             # Coordinator + worker model config
 └── main.py                   # CLI entry point
@@ -216,6 +218,7 @@ Tests never use the network or real LLM calls.
 ## Reference documents
 
 - [reference_docs/implementation-order.md](reference_docs/implementation-order.md): phases and design decisions
+- [reference_docs/architecture.md](reference_docs/architecture.md): package layout and legacy stubs
 - [reference_docs/task-breakdown.md](reference_docs/task-breakdown.md): tasks, dependencies and status
 - [reference_docs/codegraph-design.md](reference_docs/codegraph-design.md): code index design
 - [Software Requirements Specification](<reference_docs/Software Requirements Specification Open-Source Agentic Harness.pdf>): the SRS
