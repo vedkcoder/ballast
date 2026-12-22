@@ -18,7 +18,10 @@ class PromptRepository:
         raise NotImplementedError("get is not implemented yet")
 
     def list(self) -> list[str]:
-        raise NotImplementedError("list is not implemented yet")
+        """Return the sorted names of built-in and user templates, without duplicates."""
+        return sorted(
+            {path.stem for d in (BUILTIN_DIR, USER_DIR) for path in d.glob("*.md")}
+        )
 
     def save(self, name: str, content: str) -> Path:
         raise NotImplementedError("save is not implemented yet")
