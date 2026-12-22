@@ -24,9 +24,9 @@ Phases and tasks derived from [implementation-order.md](implementation-order.md)
 Goal: tests, linting and a decision on the old LangGraph path, so later tasks have a floor to stand on.
 
 - [x] **P0-01 — Test tooling.** Add `pytest` (and `pytest-timeout`) as dev dependencies, create `tests/` with a trivial passing test and `conftest.py`, add `[tool.pytest.ini_options]` to `pyproject.toml`. Done when: `pytest` runs green. Deps: none.
-- [~] **P0-02 — CI.** A workflow that runs ruff and pytest on pull requests to `dev`. Done when: a pull request shows both checks. Deps: P0-01.
+- [x] **P0-02 — CI.** A workflow that runs ruff and pytest on pull requests to `dev`. Done when: a pull request shows both checks. Deps: P0-01. Verified on pull requests #2 and #3 (lint, type check and tests passed).
 - [x] **P0-03 — Dependency split.** Move heavy and optional dependencies (`chromadb`, `docker`, `fastapi`, `uvicorn`, `sse-starlette`, `duckduckgo-search`, `pypdf`, `python-docx`, `langfuse`) into optional extras; keep the core install light. Done when: `pip install -e .` installs only core dependencies and the extras install works. Deps: none. `parallel`
-- [ ] **P0-04 — Package layout note.** Add `docs/architecture.md` describing the new core/extension split and which existing directories are legacy stubs until their phase. Done when: README and `runtime.md` link to it and flag the LangGraph flow as superseded. Deps: none. `parallel`
+- [ ] **P0-04 — Package layout note.** Add `reference_docs/architecture.md` describing the new core/extension split and which existing directories are legacy stubs until their phase. Done when: README links to it and flags the LangGraph flow as superseded. Deps: none. `parallel` Path changed from `docs/` (git-ignored) and the untracked `runtime.md` link dropped; approved by vedkcoder, 2026-12-22.
 
 ---
 
@@ -141,7 +141,7 @@ Goal: extensibility without touching the core. SRS GAP-04, 05, 10.
 - [ ] **P6-05 — Lazy capability loading.** Unneeded tool schemas never enter the prompt; verify by prompt-size test. Done when: disabled capability adds zero tokens. Deps: P6-04, P2-13.
 - [ ] **P6-06 — Sub-agent runner.** `spawn_subagent`: fresh context, isolated budget, returns one synthesized string only. Done when: parent context contains no child reasoning in tests. Deps: P6-02, P1-08. SRS: GAP-10.
 - [ ] **P6-07 — Sub-agent limits.** Depth limit, budget inheritance rules, sandbox isolation per sub-agent. Done when: recursion and over-budget cases terminate cleanly. Deps: P6-06.
-- [ ] **P6-08 — Docs refresh.** Rewrite README and `docs/runtime.md` to match the new architecture. Done when: no references to the old LangGraph flow remain except as history. Deps: P6-07, P0-04.
+- [ ] **P6-08 — Docs refresh.** Rewrite README and `reference_docs/architecture.md` to match the new architecture. Done when: no references to the old LangGraph flow remain except as history. Deps: P6-07, P0-04. `docs/runtime.md` replaced by `reference_docs/architecture.md`; approved by vedkcoder, 2026-12-22.
 
 ---
 
@@ -151,7 +151,7 @@ Stages from [codegraph-design.md](codegraph-design.md). Stage G0 is P2-11. Each 
 
 ### G1 — Definitions and imports
 
-- [ ] **CG-01 — `ast-grep-py` spike.** Parse several real Python files of different sizes, walk all nodes, time it, confirm node kind, range and children APIs. Output: a short written result in `docs/codegraph-design.md` deciding `ast-grep-py` versus `tree-sitter`. Deps: none. `parallel`, can start any time.
+- [ ] **CG-01 — `ast-grep-py` spike.** Parse several real Python files of different sizes, walk all nodes, time it, confirm node kind, range and children APIs. Output: a short written result in `reference_docs/codegraph-design.md` deciding `ast-grep-py` versus `tree-sitter`. Deps: none. `parallel`, can start any time. Output path corrected from `docs/`; approved by vedkcoder, 2026-12-22.
 - [ ] **CG-02 — Store and migrations.** `harness/codegraph/store.py`: schema from section 5 (foreign keys, AUTOINCREMENT, indexes, FTS triggers), `PRAGMA foreign_keys=ON` per connection, schema version table. Done when: cascade, set-null and FTS-sync tests pass. Deps: P0-01.
 - [ ] **CG-03 — Scanner.** `.gitignore` aware walk, size/binary filters, workspace-confined, symlink rule, `(mtime, size)` then hash comparison. Done when: tests for ignore rules, binary skip, touch-without-change. Deps: P1-03, CG-02.
 - [ ] **CG-04 — Python definitions extractor.** Functions, methods, classes, signatures, qualified names, parent links, parse status. Done when: golden-file tests including syntax-broken files. Deps: CG-01.
