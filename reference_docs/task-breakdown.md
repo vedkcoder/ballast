@@ -186,7 +186,7 @@ Stages from [codegraph-design.md](codegraph-design.md). Stage G0 is P2-11. Each 
 
 ## Other Extensions (each gated on evals, any order after Phase 5)
 
-- [ ] **EX-01 — Prompt library and modes.** Port `harness/prompts/` and `harness/modes/` onto the new loop; plan mode restricts to tier 0.
+- [ ] **EX-01 — Prompt library and modes.** Port `harness/prompts/` and `harness/modes/` onto the new loop; plan mode restricts to tier 0. `PromptRepository.list` already works (bugfix for the `--list-prompts` crash).
 - [ ] **EX-02 — Prefix caching.** Re-home `harness/cache/` behind hooks; Anthropic markers, stable prefix ordering for others.
 - [ ] **EX-03 — Docs/RAG.** Port `harness/docs/`; loaded lazily; ChromaDB behind an extra.
 - [ ] **EX-04 — DAG coordinator.** Port `harness/coordinator/` onto sub-agents with isolated budgets; planner chosen by capability and cost.
