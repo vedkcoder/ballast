@@ -63,7 +63,7 @@ Lifecycle hooks: `on_session_start`, `before_model_call`, `before_tool_exec`, `a
 | Phase | What it delivers | Status |
 |---|---|---|
 | 0. Hygiene | Tests, ruff, mypy, pre-commit, CI, project rules | Done |
-| 1. Core loop and safe primitives | State machine, budgets, schema-validated dispatch, workspace-confined file tools, argv-based `run_command` with streaming bounded capture | Planned |
+| 1. Core loop and safe primitives | State machine, budgets, schema-validated dispatch, workspace-confined file tools, argv-based `run_command` with streaming bounded capture | In progress |
 | 2. Profiles and tool-call reliability | Model profiles, OpenAI-compatible and Anthropic adapters, tool-call extraction and repair, constrained decoding, loop guard, post-edit verification, pre-assembled context | Planned |
 | 3. Eval harness | Task suite and fixtures, runner, per-profile reports, baselines for one small and one SOTA model | Planned |
 | 4. Event log and context | JSONL log, resume and fork, structured truncation, working-memory artifact, deterministic compaction | Planned |
@@ -148,7 +148,7 @@ coding-harness/
 ├── api/                      # FastAPI HTTP layer (scaffold)
 ├── deploy/                   # Dockerfile, docker-compose, env.example
 ├── harness/
-│   ├── core/                 # Settings, LLM factory, exceptions, persistence stubs
+│   ├── core/                 # Core types, settings, LLM factory, exceptions, persistence stubs
 │   ├── tools/                # Tool registry + tool stubs
 │   ├── hooks/ guardrails/    # Hook registry, guardrail engine
 │   ├── sandbox/ hitl/        # Execution isolation, human review (stubs)
