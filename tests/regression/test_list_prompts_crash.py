@@ -20,7 +20,7 @@ def test_list_prompts_prints_builtin_templates(
     tmp_path: Path,
 ) -> None:
     monkeypatch.setattr(repository_module, "USER_DIR", tmp_path / "missing")
-    monkeypatch.setattr(sys, "argv", ["coding-harness", "--list-prompts"])
+    monkeypatch.setattr(sys, "argv", ["ballast", "--list-prompts"])
 
     main.main()
 

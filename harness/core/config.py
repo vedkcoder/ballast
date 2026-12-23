@@ -32,7 +32,7 @@ EMBED_MODEL: str = EMBEDDING_PROVIDER_DEFAULTS["openai"]
 
 class AppSettings(BaseSettings):
     # App level settings
-    app_name: str = "Coding Harness"
+    app_name: str = "Ballast"
     app_version: str = "0.1.0"
     app_env: ENVIRONMENTS = "development"
     debug_mode: bool = True
