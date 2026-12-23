@@ -148,7 +148,7 @@ coding-harness/
 ├── api/                      # FastAPI HTTP layer (scaffold)
 ├── deploy/                   # Dockerfile, docker-compose, env.example
 ├── harness/
-│   ├── core/                 # Core types, budget, settings, LLM factory, exceptions, persistence stubs
+│   ├── core/                 # Core types, budget, workspace, settings, LLM factory, exceptions, persistence stubs
 │   ├── tools/                # Tool registry + tool stubs
 │   ├── hooks/ guardrails/    # Hook registry, guardrail engine
 │   ├── sandbox/ hitl/        # Execution isolation, human review (stubs)
@@ -209,7 +209,7 @@ pip install -e ".[all]"     # everything (uv sync already installs all extras pl
 
 Tests never use the network or real LLM calls.
 
-**Quality gates.** Pre-commit runs ruff (lint and format), mypy, pytest with a minimum of 75% coverage, and basic file checks on every commit. CI runs the same checks on pull requests to `dev`. Do not bypass the hooks.
+**Quality gates.** Pre-commit runs ruff (lint and format), mypy, pytest with a minimum of 75% coverage, and basic file checks on every commit. CI runs the same checks on pull requests to `dev`, and runs the workspace path tests on Windows as well. Do not bypass the hooks.
 
 **Workflow.** One task per branch (`task/<ID>-<slug>`) and one pull request into `dev`. After each task, update its status in [reference_docs/task-breakdown.md](reference_docs/task-breakdown.md). The full rules, including that the architecture plan cannot change without the project owner's approval, are in [CLAUDE.md](CLAUDE.md).
 
