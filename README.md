@@ -148,7 +148,7 @@ coding-harness/
 ├── api/                      # FastAPI HTTP layer (scaffold)
 ├── deploy/                   # Dockerfile, docker-compose, env.example
 ├── harness/
-│   ├── core/                 # Core types, settings, LLM factory, exceptions, persistence stubs
+│   ├── core/                 # Core types, budget, settings, LLM factory, exceptions, persistence stubs
 │   ├── tools/                # Tool registry + tool stubs
 │   ├── hooks/ guardrails/    # Hook registry, guardrail engine
 │   ├── sandbox/ hitl/        # Execution isolation, human review (stubs)
