@@ -40,6 +40,8 @@ class Workspace:
         text = os.fspath(path)
         if not text:
             raise WorkspaceError("path is empty")
+        if "\0" in text:  # Windows resolve() lets this through
+            raise WorkspaceError(f"path contains a null byte: {text!r}")
         if os.name != "nt" and _is_windows_escape(text):
             raise WorkspaceError(f"path is outside the workspace: {text}")
         try:

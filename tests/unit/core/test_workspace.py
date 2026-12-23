@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import pytest
@@ -76,12 +77,22 @@ def test_invalid_paths_are_rejected(root: Path, path: str) -> None:
 
 
 @pytest.mark.parametrize(
-    "path", ["out/secret", "out/new-file", "out/../x", "missing/../out/secret"]
+    "path", ["out/secret", "out/new-file", "missing/../out/secret"]
 )
 def test_symlink_escape_is_rejected(root: Path, path: str) -> None:
     _link(root / "out", root.parent / "outside")
     with pytest.raises(WorkspaceError):
         Workspace(root).resolve(path)
+
+
+def test_dotdot_after_a_symlink_follows_the_platform(root: Path) -> None:
+    """POSIX follows the link before "..", Windows cancels "out/.." first."""
+    _link(root / "out", root.parent / "outside")
+    if os.name == "nt":
+        assert Workspace(root).resolve("out/../x") == root.resolve() / "x"
+    else:
+        with pytest.raises(WorkspaceError):
+            Workspace(root).resolve("out/../x")
 
 
 def test_dangling_symlink_pointing_outside_is_rejected(root: Path) -> None:
