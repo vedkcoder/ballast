@@ -153,7 +153,7 @@ ballast/
 ├── assets/                   # Logo
 ├── deploy/                   # Dockerfile, docker-compose, env.example
 ├── harness/
-│   ├── core/                 # Core types, budget, workspace, tool specs, settings, LLM factory, exceptions, persistence stubs
+│   ├── core/                 # Core types, budget, workspace, tool specs and dispatcher, settings, LLM factory, exceptions, persistence stubs
 │   ├── tools/                # Tool registry + tool stubs
 │   ├── hooks/ guardrails/    # Hook registry, guardrail engine
 │   ├── sandbox/ hitl/        # Execution isolation, human review (stubs)
