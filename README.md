@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" alt="Ballast logo: an anchor between two braces" width="200">
+</p>
+
 # Ballast
 
 A self-hosted coding agent harness built for **small open-source models** (served locally through any OpenAI-compatible endpoint such as vLLM, llama.cpp, Ollama or LM Studio) with **escalation to SOTA providers** (Anthropic, OpenAI) when a task needs it.
@@ -146,6 +150,7 @@ ballast/
 ├── .pre-commit-config.yaml   # Local commit gates (same checks as CI)
 ├── CLAUDE.md                 # Project rules for anyone using Claude here
 ├── api/                      # FastAPI HTTP layer (scaffold)
+├── assets/                   # Logo
 ├── deploy/                   # Dockerfile, docker-compose, env.example
 ├── harness/
 │   ├── core/                 # Core types, budget, workspace, settings, LLM factory, exceptions, persistence stubs
