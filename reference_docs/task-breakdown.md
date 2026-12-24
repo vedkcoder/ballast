@@ -27,6 +27,7 @@ Goal: tests, linting and a decision on the old LangGraph path, so later tasks ha
 - [x] **P0-02 — CI.** A workflow that runs ruff and pytest on pull requests to `dev`. Done when: a pull request shows both checks. Deps: P0-01. Verified on pull requests #2 and #3 (lint, type check and tests passed).
 - [x] **P0-03 — Dependency split.** Move heavy and optional dependencies (`chromadb`, `docker`, `fastapi`, `uvicorn`, `sse-starlette`, `duckduckgo-search`, `pypdf`, `python-docx`, `langfuse`) into optional extras; keep the core install light. Done when: `pip install -e .` installs only core dependencies and the extras install works. Deps: none. `parallel`
 - [x] **P0-04 — Package layout note.** Add `reference_docs/architecture.md` describing the new core/extension split and which existing directories are legacy stubs until their phase. Done when: README links to it and flags the LangGraph flow as superseded. Deps: none. `parallel` Path changed from `docs/` (git-ignored) and the untracked `runtime.md` link dropped; approved by vedkcoder, 2026-12-22.
+- [x] **P0-05 — Rename to Ballast.** Rename the product, distribution and CLI command from `coding-harness` to `ballast`; the `harness/` package keeps its name. Done when: no `coding-harness` name remains in code or packaging and the tests pass. Deps: none. Added and approved by vedkcoder, 2026-12-23.
 
 ---
 

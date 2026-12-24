@@ -1,5 +1,5 @@
 """
-Coding Harness CLI
+Ballast CLI
 
 Usage:
     python main.py "Create hello.py that prints Hello World"
@@ -21,7 +21,7 @@ import sys
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="coding-harness", description="Self-hosted coding agent harness"
+        prog="ballast", description="Self-hosted coding agent harness"
     )
     p.add_argument("task", nargs="?", help="Task description (reads stdin if omitted)")
     p.add_argument(

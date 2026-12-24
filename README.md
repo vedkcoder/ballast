@@ -1,4 +1,4 @@
-# Coding Harness
+# Ballast
 
 A self-hosted coding agent harness built for **small open-source models** (served locally through any OpenAI-compatible endpoint such as vLLM, llama.cpp, Ollama or LM Studio) with **escalation to SOTA providers** (Anthropic, OpenAI) when a task needs it.
 
@@ -141,7 +141,7 @@ CLI flags planned for Phase 2 and later: `--profile`, `--endpoint`, `--max-turns
 ## Project layout (current)
 
 ```
-coding-harness/
+ballast/
 ├── .github/workflows/ci.yml  # CI: ruff, mypy, pytest with coverage
 ├── .pre-commit-config.yaml   # Local commit gates (same checks as CI)
 ├── CLAUDE.md                 # Project rules for anyone using Claude here

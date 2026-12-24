@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 
 BUILTIN_DIR = Path(__file__).parent / "library"
-USER_DIR = Path.home() / ".coding-harness" / "prompts"
+USER_DIR = Path.home() / ".ballast" / "prompts"
 
 
 class PromptRepository:

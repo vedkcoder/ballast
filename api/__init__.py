@@ -7,7 +7,7 @@ from api.routes import health, run, sessions
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="Coding Harness API", version="0.1.0")
+    app = FastAPI(title="Ballast API", version="0.1.0")
 
     app.add_middleware(
         CORSMiddleware,

@@ -1,5 +1,5 @@
 [project]
-name = "coding-harness"
+name = "ballast"
 version = "0.1.0"
 description = "Self-hosted coding agent harness powered by LangGraph + Claude"
 readme = "README.md"
@@ -42,11 +42,11 @@ tracing = [
     "langfuse>=3.0",
 ]
 all = [
-    "coding-harness[api,sandbox,docs,web,tracing]",
+    "ballast[api,sandbox,docs,web,tracing]",
 ]
 
 [project.scripts]
-coding-harness = "main:main"
+ballast = "main:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["harness", "api"]
@@ -56,11 +56,11 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.uv.sources]
-coding-harness = { workspace = true }
+ballast = { workspace = true }
 
 [dependency-groups]
 dev = [
-    "coding-harness[all]",
+    "ballast[all]",
     "ruff>=0.15.17",
     "pytest>=8.0",
     "pytest-cov>=5.0",

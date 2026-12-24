@@ -63,7 +63,7 @@ def test_each_optional_package_is_in_exactly_one_extra() -> None:
 
 def test_dev_group_installs_all_extras_and_ruff() -> None:
     dev = " ".join(PYPROJECT["dependency-groups"]["dev"])
-    assert "coding-harness[all]" in dev
+    assert "ballast[all]" in dev
     assert "ruff" in dev
 
 
