@@ -36,8 +36,6 @@ From the [SRS](<reference_docs/Software Requirements Specification Open-Source A
 
 ## Architecture
 
-## Architecture
-
 ```
                  CLI / API  (API is an optional extension)
                           │
