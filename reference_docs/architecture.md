@@ -10,7 +10,7 @@ Where new code goes, and which existing code is a legacy stub. This note summari
 - **Extensions** (codegraph, docs/RAG, DAG coordinator, caching, API, MCP) are optional, load lazily and attach through typed lifecycle hooks.
 - **Core never imports an extension.**
 
-The loop, tool dispatch and model client do not exist yet. Phase 1 adds them.
+The loop, dispatcher and model client do not exist yet. Phase 1 adds them.
 
 ## Existing code
 
