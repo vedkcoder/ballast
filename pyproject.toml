@@ -16,6 +16,7 @@ dependencies = [
     "gitpython>=3.1",
     "ast-grep-py>=0.12",
     "pydantic-settings>=2.14.1",
+    "jsonschema>=4.26",
 ]
 
 # Optional capabilities. The core install stays light; install what you need:
